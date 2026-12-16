@@ -8,17 +8,21 @@
   <meta name="description" content="ytlaw80의 Geometry Dash용 Geode 모드 모음. Korean Patch, Korean Text API, Multi Profile, Release Radar의 기능과 설치 방법을 확인하세요.">
   <meta property="og:title" content="Geode Mods — ytlaw80">
   <meta property="og:description" content="지오메트리 대시 한글 패치와 유틸리티 모드, 다운로드 및 설치 가이드">
-  <link rel="icon" href="assets/cube.svg">
+  <meta property="og:image" content="https://ytlaw80.github.io/GeodeMods/assets/ytlaw80-avatar.png">
+  <meta property="og:image:alt" content="보랏빛 밤하늘을 뛰어오르는 ytlaw80의 고양이 큐브">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
+  <link rel="apple-touch-icon" href="assets/ytlaw80-avatar.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="landscape.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="landscape.js?v=2"></script>
   <script defer src="app.js"></script>
 </head>
 <body id="top">
   <a href="#mods" class="skip" data-ko="모드 목록으로 이동" data-en="Skip to mods">모드 목록으로 이동</a>
   <header>
     <div class="frame bar">
-      <a class="brand" href="#top"><img src="assets/cube.svg" width="32" height="32" alt="">ytlaw80</a>
+      <a class="brand" href="#top"><img src="assets/cat.svg" width="34" height="34" alt="">ytlaw80</a>
       <nav>
         <a href="#mods" data-ko="모드 모음" data-en="Mods">모드 모음</a>
         <a href="#install" data-ko="설치 가이드" data-en="Installation">설치 가이드</a>
@@ -33,6 +37,7 @@
   <main>
     <section class="hero">
       <canvas id="scene" aria-hidden="true"></canvas>
+      <img id="mascot" src="assets/cat-mascot.png" alt="" width="1254" height="1254">
       <div class="frame introduction">
         <div class="eyebrow"><span class="pixel"></span> GEOMETRY DASH</div>
         <h1>Geode <span>Mods</span></h1>

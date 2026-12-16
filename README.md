@@ -31,6 +31,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Credits · 출처
 
+- The [site icon](assets/cat.svg), [banner mascot](assets/cat-mascot.png) and [profile artwork](assets/ytlaw80-avatar.png) are based on the cat cube reference supplied by ytlaw80.
 - Mod icons from the four linked projects by ytlaw80. Korean Patch credits bpforest for the GDKP artwork.
 - [Outfit](https://github.com/Outfitio/Outfit-Fonts) by The Outfit Project Authors, bundled under the [SIL Open Font License 1.1](assets/Outfit-OFL.txt).
 - The pixel landscape is drawn by `landscape.js`. No game texture files are required.

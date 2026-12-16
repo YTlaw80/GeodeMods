@@ -1,6 +1,7 @@
 // Original pixel landscape. Repaint only when the hero changes size.
 (() => {
   const canvas = document.getElementById('scene');
+  const mascot = document.getElementById('mascot');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   function paint() {
@@ -134,19 +135,9 @@
       rect(px,py,1+rand(3),1+rand(2),['#d6c1ff','#b27af9','#8c60ee','#ffe6ff'][rand(4)]);
     }
     glow(cx,cy,40,'#b58affaa');
-    // Draw the tilted cube on the pixel grid, including the bevel and face.
-    const size=mobile?15:18,angle=.32;
-    const sin=Math.sin(angle),cos=Math.cos(angle);
-    for(let y=-27;y<=27;y++)for(let x=-27;x<=27;x++){
-      const u=Math.round((x*cos+y*sin)*18/size),v=Math.round((y*cos-x*sin)*18/size);
-      const d=Math.max(Math.abs(u),Math.abs(v));
-      if(d>18)continue;
-      let col=d>=17?'#140d30':d>=15?'#f6edff':d===14?'#35205d':v<-10?'#e2cfff':u>10?'#7c49e4':v>10?'#6235c1':u<-10?'#d0b4ff':v<0?'#bf96ff':'#a576ff';
-      const a=Math.abs(u);
-      if((a>=5&&a<=8&&v>=-7&&v<=-1)||(a<=6&&v>=6&&v<=8)||(a>=6&&a<=9&&v>=3&&v<=6))col='#211237';
-      if(a>=6&&a<=7&&v===-6)col='#fff';
-      rect(cx+x,cy+y,1,1,col);
-    }
+    // Keep the high-resolution cat aligned with the pixel trail at every size.
+    mascot.style.left = (100*cx/w)+'%';
+    mascot.style.top = (100*cy/h)+'%';
     star(cx+25,cy-13,2,'#ffedff');
     star(cx-22,cy+13,2,'#ffedff');
     if(mobile){
