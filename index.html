@@ -14,9 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
   <link rel="apple-touch-icon" href="assets/ytlaw80-avatar.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="landscape.js?v=2"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="app.js?v=3"></script>
 </head>
 <body id="top">
   <a href="#mods" class="skip" data-ko="모드 목록으로 이동" data-en="Skip to mods">모드 목록으로 이동</a>
@@ -36,13 +35,25 @@
   </header>
   <main>
     <section class="hero">
-      <canvas id="scene" aria-hidden="true"></canvas>
-      <img id="mascot" src="assets/cat-mascot.png" alt="" width="1254" height="1254">
-      <div class="frame introduction">
-        <div class="eyebrow"><span class="pixel"></span> GEOMETRY DASH</div>
-        <h1>Geode <span>Mods</span></h1>
-        <p data-ko="한글 패치부터 프로필 관리까지, 게임을 더 편리하게." data-en="Play in Korean, switch profiles and keep your mods up to date.">한글 패치부터 프로필 관리까지, 게임을 더 편리하게.</p>
-        <a href="#install" class="primary"><span data-icon="book"></span><span data-ko="설치 가이드" data-en="Installation guide">설치 가이드</span><span data-icon="down"></span></a>
+      <div class="frame showcase">
+        <div class="introduction">
+          <div class="eyebrow"><span class="pixel"></span> GEOMETRY DASH</div>
+          <h1>Geode <span>Mods</span></h1>
+          <p data-ko="한글 패치부터 프로필 관리까지, 게임을 더 편리하게." data-en="Play in Korean, switch profiles and keep your mods up to date.">한글 패치부터 프로필 관리까지, 게임을 더 편리하게.</p>
+          <a href="#install" class="primary"><span data-icon="book"></span><span data-ko="설치 가이드" data-en="Installation guide">설치 가이드</span><span data-icon="down"></span></a>
+        </div>
+        <section id="examples" aria-label="모드 사용 예시">
+          <button class="preview" aria-haspopup="dialog">
+            <img src="assets/examples/KoreanPatch.webp" width="1920" height="1080" fetchpriority="high" alt="한글로 번역된 제작 메뉴">
+            <span data-icon="expand"></span>
+          </button>
+          <div class="controls">
+            <div class="caption" aria-live="polite" aria-atomic="true"></div>
+            <button data-step="-1"><span data-icon="left"></span></button>
+            <span class="position"></span>
+            <button data-step="1"><span data-icon="right"></span></button>
+          </div>
+        </section>
       </div>
     </section>
     <section class="frame catalog" id="mods">
@@ -71,6 +82,15 @@
     <a href="https://github.com/YTlaw80/GeodeMods" target="_blank" rel="noopener"><span data-ko="사이트 소스" data-en="Site source">사이트 소스</span> <span data-icon="external"></span></a>
     <a href="#top" data-ko="맨 위로 ↑" data-en="Back to top ↑">맨 위로 ↑</a>
   </div></footer>
-  <dialog aria-labelledby="modal-title"><div id="detail"></div></dialog>
+  <dialog id="mod-dialog" aria-labelledby="modal-title"><div id="detail"></div></dialog>
+  <dialog id="viewer" aria-labelledby="shot-title">
+    <div class="controls">
+      <div id="shot-title" class="caption" aria-live="polite" aria-atomic="true"></div>
+      <button data-step="-1"><span data-icon="left"></span></button>
+      <button data-step="1"><span data-icon="right"></span></button>
+      <button autofocus class="close"><span data-icon="close"></span></button>
+    </div>
+    <div class="pan"><button id="zoom"><img width="1920" height="1080" alt=""><span data-icon="expand"></span></button></div>
+  </dialog>
 </body>
 </html>

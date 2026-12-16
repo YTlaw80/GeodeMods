@@ -13,6 +13,8 @@ const paths = {
   help: '<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.3c-1.4 1-2 1.2-2 2.7m0 3h.01"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   plus: '<path d="M5 12h14M12 5v14"/>',
+  expand: '<path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/>',
+  left: '<path d="m15 5-7 7 7 7"/>',
   right: '<path d="m9 5 7 7-7 7"/>'
 };
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24">${paths[name]}</svg>`;
@@ -21,6 +23,7 @@ document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.da
 const mods = [
   {
     repo:'KoreanPatch', name:'Korean Patch', group:'lang', version:'v1.2.0', file:'ytlaw80.korean_patch.geode',
+    example:['한글로 바뀐 제작 메뉴', 'Creator menu in Korean'],
     summary:['게임과 주요 모드를 한국어로 바꿔요. Korean Text API가 필요해요.', 'Translate the game and popular mods into Korean. Requires Korean Text API.'],
     notes:[
       ['설정, 계정, 친구, 레벨 검색과 아이콘 획득 조건을 한국어로 볼 수 있어요. 에디터에서는 트리거 이름을 유지하고 옵션과 도움말을 번역해요.', 'Read settings, account screens, level search and icon requirements in Korean. Trigger controls and help are translated while trigger names stay in English.'],
@@ -30,6 +33,7 @@ const mods = [
   },
   {
     repo:'KoreanText', name:'Korean Text API', group:'lang', version:'v1.0.1', file:'ytlaw80.korean_text.geode',
+    example:['한글 글꼴 미리보기와 선택', 'Compare and choose Korean fonts'],
     summary:['한글 표시와 입력을 지원하고 원하는 글꼴을 직접 선택할 수 있어요.', 'Display and type Korean in supported mods using your favorite font.'],
     notes:[
       ['Korean Patch에 필요한 모드예요. 이 API만 설치하면 지원 모드에서 한글을 표시하고 입력할 수 있지만, 게임 메뉴는 번역되지 않아요.', 'Required by Korean Patch. The API provides Hangul rendering and input for compatible mods. Install the patch as well to translate the game.'],
@@ -39,6 +43,7 @@ const mods = [
   },
   {
     repo:'MultiProfile', name:'Multi Profile', group:'tools', version:'v1.0.1', file:'ytlaw80.multi_profile.geode',
+    example:['프로필별 진행도 확인과 전환', 'Compare progress and switch profiles'],
     summary:['한 기기에서 계정과 진행도, 제작 레벨을 프로필별로 관리해요.', 'Keep separate accounts, progress and created levels on one device.'],
     notes:[
       ['먼저 세이브 폴더를 백업하세요. 설정 → 계정 → 더 보기 → Multi Profiles에서 프로필을 만들고 Select → Restart로 전환하세요.', 'Back up your saves first. Go to Settings → Account → More → Multi Profiles. Create a profile, then choose Select → Restart to switch.'],
@@ -48,6 +53,7 @@ const mods = [
   },
   {
     repo:'ReleaseRadar', name:'Release Radar', group:'tools', version:null, file:'ytlaw80.release_radar.geode',
+    example:['모드별 버전과 업데이트 상태', 'Installed versions and update status'],
     summary:['GitHub와 GitLab에서 내 게임 환경에 맞는 모드 업데이트를 찾아요.', 'Find compatible mod updates from GitHub and GitLab releases.'],
     notes:[
       ['Geode 모드 목록의 RR 버튼에서 설치한 모드의 공개 소스 주소를 확인해요. 게임 버전, Geode 버전과 플랫폼에 맞는 업데이트를 보여 줘요.', 'Use RR in the Geode mod list to check installed mods with public source links. Results are filtered by game version, Geode version and platform.'],
@@ -79,11 +85,69 @@ function cards() {
     </article>`).join('');
   document.querySelectorAll('[data-filter]').forEach(el => el.setAttribute('aria-pressed', String(filter === el.dataset.filter)));
 }
+const examples = $('#examples');
+const viewer = $('#viewer');
+const zoom = $('#zoom');
+const screenshot = mod => `assets/examples/${mod.repo}.webp`;
+const enlarge = mod => mod.name + ' · ' + t(['스크린샷 크게 보기', 'Enlarge screenshot']);
+let current = 0;
+
+function showExample(index) {
+  current = (index + mods.length) % mods.length;
+  const mod = mods[current];
+  const preview = examples.querySelector('.preview');
+  preview.dataset.zoom = mod.repo;
+  preview.ariaLabel = enlarge(mod);
+  examples.querySelector('.position').textContent = `${current+1} / ${mods.length}`;
+  for (const container of [examples, viewer]) {
+    const img = container.querySelector('.preview img, #zoom img');
+    img.alt = mod.name + ' · ' + t(mod.example);
+    img.src = screenshot(mod);
+    container.querySelector('.caption').innerHTML = `${logo(mod)}<div><strong>${mod.name}</strong><span>${t(mod.example)}</span></div>`;
+  }
+  setZoom(false);
+}
+
+function setZoom(expanded) {
+  zoom.classList.toggle('expanded', expanded);
+  zoom.title = zoom.ariaLabel = expanded ? t(['화면에 맞추기','Fit to screen']) : t(['원본 크기로 보기','View full size']);
+  const pan = zoom.parentElement;
+  pan.scrollTo((pan.scrollWidth - pan.clientWidth) / 2, (pan.scrollHeight - pan.clientHeight) / 2);
+}
+zoom.addEventListener('click', () => setZoom(!zoom.classList.contains('expanded')));
+
+for (const container of [examples, viewer]) {
+  container.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (container === viewer && zoom.classList.contains('expanded')) return;
+    e.preventDefault();
+    showExample(current + (e.key === 'ArrowLeft' ? -1 : 1));
+  });
+  let start;
+  container.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+    if (container === viewer && zoom.classList.contains('expanded')) start = null;
+  }, {passive:true});
+  container.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(40, 2 * Math.abs(dy))) {
+      if (e.cancelable) e.preventDefault();
+      showExample(current + (dx < 0 ? 1 : -1));
+    }
+  });
+}
+
 function showMod(mod) {
-  const dialog = $('dialog');
+  const dialog = $('#mod-dialog');
   $('#detail').innerHTML = `
     <button autofocus class="close" aria-label="${t(['닫기','Close'])}">${icon('close')}</button>
     <div class="modname">${logo(mod)}<div>${badge(mod)}<h2 id="modal-title">${mod.name}</h2></div></div>
+    <button class="preview" data-zoom="${mod.repo}" aria-haspopup="dialog" aria-label="${enlarge(mod)}">
+      <img width="1920" height="1080" src="${screenshot(mod)}" alt="${t(mod.example)}">
+      <span>${icon('expand')}</span>
+    </button>
     ${mod === mods[0] ? `<div class="required">${t(['필수 모드','Required'])} · ${ext('KoreanText/releases/latest','Korean Text API')}</div>` : ''}
     ${mod.notes.map(pair => `<p>${t(pair)}</p>`).join('')}
     <div class="actions">${download(mod)}${mod.version ? ext(mod.repo+'/releases',t(['릴리스','Releases'])) : ''}${ext(mod.repo+'#readme',t(['사용 설명서','README']))}</div>`;
@@ -97,6 +161,12 @@ function render() {
   $('#lang').textContent = t(['EN','KO']);
   $('#locale').title = t(['Switch to English','한국어로 전환']);
   $('.filters').ariaLabel = t(['모드 필터','Filter mods']);
+  examples.ariaLabel = t(['모드 사용 예시','Mod screenshots']);
+  viewer.querySelector('.close').ariaLabel = t(['닫기','Close']);
+  document.querySelectorAll('[data-step]').forEach(el => {
+    el.ariaLabel = el.dataset.step === '1' ? t(['다음 예시','Next screenshot']) : t(['이전 예시','Previous screenshot']);
+  });
+  showExample(current);
   cards();
   const steps = [
     [['Geode 준비하기','Set up Geode'],t(['게임에 Geode를 설치하세요. 이 모드들은 GD 2.2091과 Geode 6.1.0을 기준으로 만들었어요.', 'Install Geode for Geometry Dash. These mods target GD 2.2091 and Geode 6.1.0.']), '<a href="https://geode-sdk.org/" target="_blank" rel="noopener">Geode '+icon('external')+'</a>'],
@@ -114,6 +184,11 @@ function render() {
 }
 document.addEventListener('click', e => {
   const button = e.target.closest('button');
+  if (button?.dataset.step) showExample(current + Number(button.dataset.step));
+  if (button?.dataset.zoom) {
+    showExample(mods.findIndex(m => m.repo === button.dataset.zoom));
+    viewer.showModal();
+  }
   if (button?.dataset.filter) { filter = button.dataset.filter; cards(); }
   if (button?.dataset.open) showMod(mods.find(m=>m.repo===button.dataset.open));
   if (button?.id === 'locale') {
@@ -121,7 +196,8 @@ document.addEventListener('click', e => {
     try { localStorage.setItem('language',lang); } catch {}
     render();
   }
-  if (button?.classList.contains('close') || e.target === $('dialog')) $('dialog').close();
+  if (button?.classList.contains('close')) button.closest('dialog').close();
+  if (e.target.matches('dialog')) e.target.close();
 });
 render();
 
