@@ -116,6 +116,10 @@ details[open] .issues svg{transform:none}
 #contact dt{color:var(--muted);font-size:14px}
 #contact dd{margin:2px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-height:40px}
 #contact a,#discord-name{font-size:18px;font-weight:550;margin:0}
+#donation{display:flex;align-items:center;justify-content:space-between;gap:20px}
+#donation p{margin-top:10px}
+#donation a{flex-shrink:0;margin:0;gap:10px;padding:13px 20px;border-radius:12px;background:#192744;border:1px solid #36538a;color:#e4eeff}
+#donation a:hover{background:#233866;border-color:#709df2;color:white}
 #discord-name{user-select:all}
 #copy-discord{margin:0;background:#30264a;border-radius:8px;padding:7px 12px;font-size:14px}
 #copy-discord:hover{background:#443365}
@@ -173,6 +177,8 @@ dialog p{margin:14px 0;color:#d2d0df}
  .eyebrow{font-size:11px}
  .primary{margin-top:18px;font-size:14px;padding:10px 14px}
  .catalog,.info{padding:32px 0 40px}
+ #donation{flex-direction:column;align-items:flex-start}
+ #donation a{justify-content:center;width:100%}
  .heading{gap:4px;margin-bottom:17px}
  h2{font-size:23px;gap:8px}
  .count{font-size:13px;min-width:22px;line-height:22px}
