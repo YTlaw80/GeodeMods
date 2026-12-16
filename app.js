@@ -171,7 +171,8 @@ function render() {
   const steps = [
     [['Geode 준비하기','Set up Geode'],t(['게임에 Geode를 설치하세요. 이 모드들은 GD 2.2091과 Geode 6.1.0을 기준으로 만들었어요.', 'Install Geode for Geometry Dash. These mods target GD 2.2091 and Geode 6.1.0.']), '<a href="https://geode-sdk.org/" target="_blank" rel="noopener">Geode '+icon('external')+'</a>'],
     [['모드 내려받기','Download a mod'],t(['원하는 .geode 파일을 받으세요. Korean Patch에는 Korean Text API도 필요해요.', 'Download the .geode file. Korean Patch requires Korean Text API as well.']), '<button data-open="KoreanText">Korean Text API '+icon('right')+'</button>'],
-    [['설치 후 재시작','Restart the game'],t(['압축을 풀지 말고 Geode의 mods 폴더에 파일을 넣으세요. 게임을 다시 열고 모드 목록에서 활성화 상태를 확인하세요.', 'Place the unopened .geode files in the Geode mods folder. Restart the game and check that the mods are enabled.']), '']
+    [['모드 가져오기','Import a mod'],t(['Geode 모드 목록 왼쪽 아래의 <strong>톱니바퀴</strong>를 누르고 <strong>Install From File</strong>을 선택하세요. 처음 안내가 뜨면 <strong>OK</strong>를 누른 뒤 <strong>Install From File</strong>을 다시 누르세요.','In the Geode mod list, click the <strong>gear</strong> at the bottom left, then <strong>Install From File</strong>. If a warning appears the first time, click <strong>OK</strong>, then select <strong>Install From File</strong> again.']), ''],
+    [['파일 선택 후 재시작','Select files and restart'],t(['내려받은 .geode 파일을 선택하세요. 여러 개라면 하나씩 가져오세요. 설치가 끝나면 게임을 재시작하고 모드 목록에서 활성화 상태를 확인하세요.', 'Select the downloaded .geode file. Repeat for each mod, then restart the game and check that the mods are enabled in Geode.']), '']
   ];
   $('#steps').innerHTML = steps.map(([title,body,link],i)=>`<li><b>0${i+1}</b><h3>${t(title)}</h3><p>${body}</p>${link}</li>`).join('');
   const faq = [

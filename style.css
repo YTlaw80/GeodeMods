@@ -90,7 +90,10 @@ article p{margin:10px 0 22px;flex:1}
 .compat svg{width:21px;height:21px}
 .info{border-top:1px solid var(--line);padding:50px 0 62px}
 .info h2>span:first-child svg{color:var(--purple);width:26px;height:26px}
-#steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:32px}
+#steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}
+#install strong{color:var(--text);font-weight:650;white-space:nowrap}
+.manual{margin-top:26px;padding:14px 18px;background:var(--card);border-radius:10px}
+.manual strong{margin-right:10px}
 li{padding-right:5%}
 li b{color:var(--purple);font-size:17px;font-weight:650}
 li h3{font-size:20px;margin:6px 0 9px;letter-spacing:-.025em}
@@ -143,7 +146,7 @@ dialog p{margin:14px 0;color:#d2d0df}
  .caption strong{font-size:15px}
  .caption span,.position{font-size:12px}
  .caption img{width:32px;height:32px}
- #steps{gap:22px}
+ #steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 }
 @media(max-width:740px){
  .bar{height:62px}
@@ -165,6 +168,7 @@ dialog p{margin:14px 0;color:#d2d0df}
  .count{font-size:13px;min-width:22px;line-height:22px}
  .filters button{font-size:13px;padding:7px 10px}
  #steps{grid-template-columns:1fr;gap:26px}
+ .manual strong{display:block;margin-bottom:4px}
  .compat{gap:7px;flex-wrap:wrap;font-size:13px}
  .compat i:last-of-type{display:none}
  .compat span:last-child{width:100%;text-align:center}
