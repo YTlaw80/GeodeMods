@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>Geode Mods — ytlaw80</title>
+  <meta name="description" content="ytlaw80의 Geometry Dash용 Geode 모드 모음. Korean Patch, Korean Text API, Multi Profile, Release Radar의 기능과 설치 방법을 확인하세요.">
+  <meta property="og:title" content="Geode Mods — ytlaw80">
+  <meta property="og:description" content="지오메트리 대시 한글 패치와 유틸리티 모드, 다운로드 및 설치 가이드">
+  <link rel="icon" href="assets/cube.svg">
+  <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="landscape.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a href="#mods" class="skip" data-ko="모드 목록으로 이동" data-en="Skip to mods">모드 목록으로 이동</a>
+  <header>
+    <div class="frame bar">
+      <a class="brand" href="#top"><img src="assets/cube.svg" width="32" height="32" alt="">ytlaw80</a>
+      <nav>
+        <a href="#mods" data-ko="모드 모음" data-en="Mods">모드 모음</a>
+        <a href="#install" data-ko="설치 가이드" data-en="Installation">설치 가이드</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="tools">
+        <button id="locale" title="Switch to English"><span data-icon="globe"></span><span id="lang">EN</span></button>
+        <a class="github" href="https://github.com/YTlaw80" target="_blank" rel="noopener"><span data-icon="github"></span><span>GitHub</span><span data-icon="external"></span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="frame introduction">
+        <div class="eyebrow"><span class="pixel"></span> GEOMETRY DASH</div>
+        <h1>Geode <span>Mods</span></h1>
+        <p data-ko="한글 패치부터 프로필 관리까지, 게임을 더 편리하게." data-en="Play in Korean, switch profiles and keep your mods up to date.">한글 패치부터 프로필 관리까지, 게임을 더 편리하게.</p>
+        <a href="#install" class="primary"><span data-icon="book"></span><span data-ko="설치 가이드" data-en="Installation guide">설치 가이드</span><span data-icon="down"></span></a>
+      </div>
+    </section>
+    <section class="frame catalog" id="mods">
+      <div class="heading"><h2><span data-ko="모드 모음" data-en="Mods">모드 모음</span><span class="count" aria-live="polite">4</span></h2>
+        <div class="filters" role="group" aria-label="모드 필터">
+          <button data-filter="all" aria-pressed="true" data-ko="전체" data-en="All">전체</button>
+          <button data-filter="lang" aria-pressed="false" data-ko="한글화" data-en="Korean">한글화</button>
+          <button data-filter="tools" aria-pressed="false" data-ko="유틸리티" data-en="Utilities">유틸리티</button>
+        </div>
+      </div>
+      <div id="cards"></div>
+      <noscript>모드 목록 · <a href="https://github.com/YTlaw80/KoreanPatch">Korean Patch</a> · <a href="https://github.com/YTlaw80/KoreanText">Korean Text API</a> · <a href="https://github.com/YTlaw80/MultiProfile">Multi Profile</a> · <a href="https://github.com/YTlaw80/ReleaseRadar">Release Radar</a></noscript>
+      <div class="compat"><span data-icon="game"></span><span>GD 2.2091</span><i></i><span>Geode 6.1.0</span><i></i><span>Windows · macOS · iOS · Android</span></div>
+    </section>
+    <section class="frame info" id="install">
+      <h2><span data-icon="book"></span><span data-ko="설치 가이드" data-en="Installation guide">설치 가이드</span></h2>
+      <ol id="steps"></ol>
+    </section>
+    <section class="frame info" id="faq">
+      <h2><span data-icon="help"></span><span data-ko="자주 묻는 질문" data-en="Frequently asked questions">자주 묻는 질문</span></h2>
+      <div id="questions"></div>
+    </section>
+  </main>
+  <footer><div class="frame">
+    <span>© ytlaw80</span>
+    <a href="https://github.com/YTlaw80/GeodeMods" target="_blank" rel="noopener"><span data-ko="사이트 소스" data-en="Site source">사이트 소스</span> <span data-icon="external"></span></a>
+    <a href="#top" data-ko="맨 위로 ↑" data-en="Back to top ↑">맨 위로 ↑</a>
+  </div></footer>
+  <dialog aria-labelledby="modal-title"><div id="detail"></div></dialog>
+</body>
+</html>
