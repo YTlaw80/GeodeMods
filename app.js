@@ -6,6 +6,8 @@ const paths = {
   github: '<path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.57.1.78-.25.78-.55v-2.15c-3.2.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.02 1.76 2.7 1.25 3.35.96.1-.74.4-1.24.73-1.53-2.55-.29-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.43 4.43 0 0 1 1.18 3.09c0 4.42-2.68 5.39-5.24 5.67.42.36.78 1.06.78 2.14v3.12c0 .3.2.66.79.55A11.5 11.5 0 0 0 12 .8Z"/>',
   globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>',
   external: '<path d="M5 19 19 5M6 5h13v13"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>',
+  copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
   down: '<path d="M12 4v16m-6-6 6 6 6-6"/>',
   book: '<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
@@ -67,6 +69,22 @@ let lang = 'ko';
 try { if (localStorage.getItem('language') === 'en') lang = 'en'; } catch {}
 let filter = 'all';
 const t = pair => pair[lang === 'ko' ? 0 : 1];
+const copyDiscord = $('#copy-discord');
+let copyTimer;
+copyDiscord.hidden = false;
+copyDiscord.addEventListener('click', async () => {
+  const name = $('#discord-name');
+  const status = copyDiscord.querySelector('[aria-live]');
+  try {
+    await navigator.clipboard.writeText(name.textContent);
+    status.textContent = t(['복사됨', 'Copied']);
+  } catch {
+    window.getSelection()?.selectAllChildren(name);
+    status.textContent = t(['직접 복사해 주세요', 'Copy manually']);
+  }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { status.textContent = status.dataset[lang]; }, 2500);
+});
 const ext = (path, text, cls='') => `<a class="${cls}" href="${root}${path}" target="_blank" rel="noopener">${text}${icon('external')}</a>`;
 const download = mod => mod.version
   ? `<a class="get" href="${root}${mod.repo}/releases/latest/download/${mod.file}" aria-label="${mod.name} ${t(['다운로드','download'])}">${icon('download')}${t(['다운로드','Download'])}</a>`

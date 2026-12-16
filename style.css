@@ -110,6 +110,16 @@ details p{padding:0 20px 22px 0;max-width:900px}
 .issues{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:24px}
 .issues a{margin:0}
 details[open] .issues svg{transform:none}
+#faq{padding-bottom:0}
+#contact{border-top:0}
+#contact dl{display:flex;flex-wrap:wrap;gap:18px 76px;margin:24px 0 0}
+#contact dt{color:var(--muted);font-size:14px}
+#contact dd{margin:2px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-height:40px}
+#contact a,#discord-name{font-size:18px;font-weight:550;margin:0}
+#discord-name{user-select:all}
+#copy-discord{margin:0;background:#30264a;border-radius:8px;padding:7px 12px;font-size:14px}
+#copy-discord:hover{background:#443365}
+#copy-discord[hidden]{display:none}
 footer{background:#11111b;color:#acaabc;font-size:14px}
 footer .frame{padding:27px 0;gap:22px}
 footer a{gap:6px}

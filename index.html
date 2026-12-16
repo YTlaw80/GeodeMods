@@ -14,8 +14,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/cat.svg">
   <link rel="apple-touch-icon" href="assets/ytlaw80-avatar.png">
   <link rel="preload" href="assets/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script defer src="app.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script defer src="app.js?v=5"></script>
 </head>
 <body id="top">
   <a href="#mods" class="skip" data-ko="모드 목록으로 이동" data-en="Skip to mods">모드 목록으로 이동</a>
@@ -26,6 +26,7 @@
         <a href="#mods" data-ko="모드 모음" data-en="Mods">모드 모음</a>
         <a href="#install" data-ko="설치 가이드" data-en="Installation">설치 가이드</a>
         <a href="#faq">FAQ</a>
+        <a href="#contact" data-ko="연락 방법" data-en="Contact">연락 방법</a>
       </nav>
       <div class="tools">
         <button id="locale" title="Switch to English"><span data-icon="globe"></span><span id="lang">EN</span></button>
@@ -76,6 +77,21 @@
     <section class="frame info" id="faq">
       <h2><span data-icon="help"></span><span data-ko="자주 묻는 질문" data-en="Frequently asked questions">자주 묻는 질문</span></h2>
       <div id="questions"></div>
+    </section>
+    <section class="frame info" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><span data-icon="mail"></span><span data-ko="연락 방법" data-en="Contact">연락 방법</span></h2>
+      <dl>
+        <div>
+          <dt data-ko="이메일" data-en="Email">이메일</dt>
+          <dd><a href="mailto:jangsjun0703@gmail.com">jangsjun0703@gmail.com <span data-icon="external"></span></a></dd>
+        </div>
+        <div>
+          <dt data-ko="디스코드" data-en="Discord">디스코드</dt>
+          <dd><span id="discord-name">kr_ytlaw80</span>
+            <button type="button" id="copy-discord" hidden><span data-icon="copy"></span><span data-ko="복사" data-en="Copy" aria-live="polite">복사</span></button>
+          </dd>
+        </div>
+      </dl>
     </section>
   </main>
   <footer><div class="frame">
