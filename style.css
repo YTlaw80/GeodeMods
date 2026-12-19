@@ -29,6 +29,10 @@ nav a:hover,.tools button:hover,footer a:hover,summary:hover{color:var(--purple)
 .github:hover,.source:hover{background:#303040}
 .hero{background:radial-gradient(ellipse 54% 115% at 74% 55%,#362752,transparent),#151324;border-bottom:1px solid #302842}
 .showcase{display:grid;grid-template-columns:46% 49%;gap:5%;align-items:center;padding-block:38px}
+.project-links{display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;margin-top:15px}
+.project-links a{display:inline-flex;align-items:center;gap:8px;min-height:40px;color:#d7cef1;font-size:15px;font-weight:600}
+.project-links svg{color:var(--accent)}
+.project-links a:hover{color:white}
 .introduction{display:flex;flex-direction:column;align-items:flex-start}
 #examples{background:#1e1b2e;border:1px solid #53496b;box-shadow:0 12px 34px #09061355;border-radius:18px;overflow:hidden}
 .preview{display:block;width:100%;position:relative;cursor:zoom-in;background:#080810}
